@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – Reelax</title>
+  <meta name="description" content="Review your billing details and complete your subscription upgrade on Reelax." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ═══════════════ TOP NAVBAR ═══════════════ -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <!-- Logo -->
+      <a href="#" class="logo" id="logo-link">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="6" fill="#2563EB"/>
+          <path d="M7 9h14M7 14h9M7 19h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">reelax</span>
+      </a>
+
+      <!-- Search -->
+      <div class="search-wrapper" id="search-wrapper">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="7" cy="7" r="5" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M11 11l2.5 2.5" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Find influencers to collaborate with" />
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <!-- Upgrade -->
+      <button class="btn-upgrade" id="btn-upgrade">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 1.5l1.5 3H12L9.5 7l1 3L7 8.5 4.5 10l1-3L3 4.5h3.5L7 1.5z" fill="#fff"/>
+        </svg>
+        Upgrade
+      </button>
+
+      <!-- Create Campaign -->
+      <button class="btn-create" id="btn-create-campaign">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path d="M6.5 2v9M2 6.5h9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Create Campaign
+      </button>
+
+      <!-- Avatar + Menu -->
+      <div class="user-area" id="user-area">
+        <div class="avatar">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="7" r="3.5" fill="#fff" fill-opacity="0.9"/>
+            <path d="M2.5 16c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ SUB-NAV ═══════════════ -->
+  <div class="subnav" id="subnav">
+    <a href="#" class="back-link" id="back-to-plans">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M10 13L5 8l5-5" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to plans
+    </a>
+  </div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main class="main-content" id="main-content">
+
+    <!-- ──── LEFT PANEL ──── -->
+    <section class="panel-left" id="billing-panel">
+      <h1 class="panel-title">Review your details</h1>
+      <h2 class="panel-subtitle">Billing Information</h2>
+
+      <form class="billing-form" id="billing-form" novalidate>
+
+        <!-- Row 1: Company Name + Email -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="company-name">Company Name</label>
+            <input
+              type="text"
+              id="company-name"
+              class="form-input form-input--disabled"
+              value="abhigyan"
+              disabled
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="form-input form-input--disabled"
+              value="abhigyan.pandey@getreelax.com"
+              disabled
+            />
+          </div>
+        </div>
+
+        <!-- Row 2: GST + PAN -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="gst-number">
+              GST Number <span class="optional">(Optional)</span>
+            </label>
+            <input
+              type="text"
+              id="gst-number"
+              class="form-input"
+              placeholder="GST Number"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pan-number">
+              PAN Number <span class="optional">(Optional)</span>
+            </label>
+            <input
+              type="text"
+              id="pan-number"
+              class="form-input"
+              placeholder="PAN Number"
+            />
+          </div>
+        </div>
+
+        <!-- Row 3: Premise + Street -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="premise">Premise/House no.</label>
+            <input
+              type="text"
+              id="premise"
+              class="form-input"
+              placeholder="Premise/House no."
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="street">Street</label>
+            <input
+              type="text"
+              id="street"
+              class="form-input"
+              placeholder="Street"
+            />
+          </div>
+        </div>
+
+        <!-- Row 4: State + City -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="state">State</label>
+            <div class="select-wrapper">
+              <select id="state" class="form-select">
+                <option value="" disabled selected>Select state</option>
+                <option>Maharashtra</option>
+                <option>Delhi</option>
+                <option>Karnataka</option>
+                <option>Tamil Nadu</option>
+                <option>Gujarat</option>
+                <option>Rajasthan</option>
+                <option>Uttar Pradesh</option>
+              </select>
+              <svg class="select-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6l4 4 4-4" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="city">City</label>
+            <div class="select-wrapper">
+              <select id="city" class="form-select">
+                <option value="" disabled selected>Select city</option>
+                <option>Mumbai</option>
+                <option>Pune</option>
+                <option>New Delhi</option>
+                <option>Bengaluru</option>
+                <option>Chennai</option>
+              </select>
+              <svg class="select-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6l4 4 4-4" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5: Country + Pincode -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="country">Country</label>
+            <input
+              type="text"
+              id="country"
+              class="form-input form-input--disabled"
+              value="India"
+              disabled
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pincode">Pin Code</label>
+            <input
+              type="text"
+              id="pincode"
+              class="form-input"
+              placeholder="Pincode"
+            />
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="form-divider"></div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn-save" id="btn-save-details">Save Details</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ──── RIGHT PANEL ──── -->
+    <aside class="panel-right" id="order-summary-panel">
+      <h2 class="summary-title">Order Summary</h2>
+
+      <!-- Selected plan card -->
+      <div class="plan-card" id="plan-card">
+        <div class="plan-card-inner">
+          <div class="plan-left">
+            <p class="plan-price">
+              <span class="plan-rupee">₹</span><span class="plan-amount">4,999</span>
+              <span class="plan-period">/month</span>
+            </p>
+            <p class="plan-credits">Includes 5,000 credits/mo.</p>
+          </div>
+          <div class="plan-right">
+            <span class="plan-badge">SELECTED PLAN</span>
+            <p class="plan-name">Startup</p>
+          </div>
+        </div>
+        <button class="btn-upgrade-plan" id="btn-upgrade-plan">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="7" stroke="#2563EB" stroke-width="1.2"/>
+            <path d="M8 11V5M5.5 7.5L8 5l2.5 2.5" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Upgrade to Growth Plan
+        </button>
+      </div>
+
+      <!-- Wallet Balance -->
+      <div class="wallet-card" id="wallet-card">
+        <div class="wallet-left">
+          <div class="wallet-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="6" width="18" height="13" rx="2" stroke="#2563EB" stroke-width="1.5"/>
+              <path d="M2 10h18" stroke="#2563EB" stroke-width="1.5"/>
+              <rect x="14" y="12.5" width="4" height="3" rx="1" fill="#2563EB"/>
+              <path d="M6 6V4a3 3 0 016 0v2" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="wallet-info">
+            <p class="wallet-label">Wallet Balance</p>
+            <p class="wallet-amount">₹500.00 available</p>
+          </div>
+        </div>
+        <button class="btn-apply-wallet" id="btn-apply-wallet">Apply</button>
+      </div>
+
+      <!-- Apply Coupon -->
+      <div class="coupon-card" id="coupon-card">
+        <button class="coupon-header" id="coupon-toggle" aria-expanded="true">
+          <div class="coupon-header-left">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M2 9.5l6.5 6.5 7.5-13" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="4" cy="7" r="1.5" fill="#475569"/>
+              <path d="M1.5 5.5a2 2 0 010 3M16.5 5.5a2 2 0 000 3" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <span class="coupon-header-text">Apply Coupon</span>
+          </div>
+          <svg class="coupon-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M12 10L8 6l-4 4" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="coupon-body" id="coupon-body">
+          <!-- Input row -->
+          <div class="coupon-input-row">
+            <input
+              type="text"
+              id="coupon-input"
+              class="coupon-input"
+              placeholder="Enter coupon code"
+            />
+            <button class="btn-apply-coupon" id="btn-apply-coupon">Apply</button>
+          </div>
+
+          <!-- Coupon options -->
+          <div class="coupon-options" id="coupon-options">
+
+            <label class="coupon-option coupon-option--selected" id="coupon-welcome20">
+              <div class="coupon-option-text">
+                <span class="coupon-code">WELCOME20</span>
+                <span class="coupon-desc">20% off on your first month</span>
+              </div>
+              <input type="radio" name="coupon" value="WELCOME20" class="radio-input" checked />
+              <span class="radio-custom radio-custom--selected"></span>
+            </label>
+
+            <label class="coupon-option" id="coupon-annual50">
+              <div class="coupon-option-text">
+                <span class="coupon-code">ANNUAL50</span>
+                <span class="coupon-desc">50% off on annual plans</span>
+              </div>
+              <input type="radio" name="coupon" value="ANNUAL50" class="radio-input" />
+              <span class="radio-custom"></span>
+            </label>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Breakdown -->
+      <div class="breakdown" id="breakdown">
+        <div class="breakdown-row">
+          <span class="breakdown-label">Subtotal</span>
+          <span class="breakdown-value">₹14,999.00</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-label">Tax (18% GST)</span>
+          <span class="breakdown-value">₹1,079.64</span>
+        </div>
+        <div class="breakdown-row breakdown-row--total">
+          <span class="breakdown-total-label">Total due today</span>
+          <span class="breakdown-total-value">₹16,078.64</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button class="btn-proceed" id="btn-proceed">Proceed to Payment</button>
+
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
